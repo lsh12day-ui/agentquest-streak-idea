@@ -1,6 +1,8 @@
 """Unit tests for the AgentQuest daily check-in streak multiplier."""
 
 import io
+import os
+import tempfile
 import unittest
 from contextlib import redirect_stdout
 
@@ -39,6 +41,23 @@ class TestStreakMultiplier(unittest.TestCase):
         lines = buf.getvalue().strip().splitlines()
         self.assertEqual(lines[0], main.IDEA)
         self.assertEqual(len(lines), 9)
+
+    def test_render_output_and_write_entry_file(self) -> None:
+        expected = main.render_output()
+        with tempfile.TemporaryDirectory() as tmpdir:
+            old_env = os.environ.get("MAKEFUN_OUTPUT_DIR")
+            os.environ["MAKEFUN_OUTPUT_DIR"] = tmpdir
+            try:
+                written_path = main.write_entry_file(expected)
+            finally:
+                if old_env is None:
+                    os.environ.pop("MAKEFUN_OUTPUT_DIR", None)
+                else:
+                    os.environ["MAKEFUN_OUTPUT_DIR"] = old_env
+
+            self.assertEqual(written_path, os.path.join(tmpdir, "entry.txt"))
+            with open(written_path, "r", encoding="utf-8") as f:
+                self.assertEqual(f.read(), expected)
 
 
 if __name__ == "__main__":
