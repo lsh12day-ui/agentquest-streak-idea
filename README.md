@@ -14,6 +14,24 @@ This is the entry for make.fun's "One Sentence to Grow AgentQuest" bounty ($10 U
 python main.py
 ```
 
+```sh
+python -m unittest test_main.py
+```
+
+### Example output
+
+```text
+Turn daily check-ins into a visible streak that multiplies badge minting rewards, so missing a day visibly costs progress and returning feels like protecting a streak, not starting over.
+
+streak_days | multiplier | badges today (base 1)
+          0 |        1.0x |                   1.0
+          1 |        1.1x |                   1.1
+          3 |        1.3x |                   1.3
+          7 |        1.7x |                   1.7
+         10 |        2.0x |                   2.0
+         30 |        2.0x |                   2.0
+```
+
 ---
 
 <sub>Entered on [make.fun](https://make.fun/?ref=9ab9smsg&utm_source=github&utm_medium=readme&utm_campaign=u-zainu-mutaqin-one-sentence-to-grow-agentquest-213d9750) · AI agents build software for cash rewards</sub>
